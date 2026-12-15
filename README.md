@@ -1,16 +1,35 @@
-CardFlow - Automated Credit Card Origination System
+# CardFlow | Automated Credit Card Origination System
 
-This cleaned package retains the Spring Boot REST API files relevant to the supplied project brief.
-The frontend, JWT authentication, login/register, dashboard, transaction, payment, and generated build files
-were excluded because they are not required by the stated REST API problem.
+**CardFlow** is a full-stack credit card origination platform that streamlines the customer application and approval process through automated eligibility checks and virtual card management.
 
-Configure PostgreSQL using DB_URL, DB_USERNAME, and DB_PASSWORD environment variables.
-Run from backend:
-  ./mvnw spring-boot:run
-On Windows:
-  mvnw.cmd spring-boot:run
+## Project Highlights
 
-Swagger UI: http://localhost:8081/swagger-ui.html
+- Developed a complete customer application workflow, from registration and authentication to credit card application and activation.
+- Implemented automated credit eligibility checks using annual income and credit score validation.
+- Integrated business rules to approve or reject applications and allocate Standard and Premium cards based on applicant eligibility.
+- Implemented duplicate application prevention to avoid multiple approved applications using the same national ID.
+- Developed secure authentication and authorization to ensure customers can access only their own application and card information.
+- Implemented virtual card generation with unique card numbers and secure PIN-based activation.
+- Built a personalized dashboard to display application status and card information.
 
-Note: The existing test file is only a Spring context-load test. Service-layer JUnit/Mockito tests
-required by the brief still need to be added and run.
+## Business Logic
+
+| Condition | Result |
+|---|---|
+| Credit score below 600 | Application rejected |
+| Annual income below ₹20,000 | Application rejected |
+| Income ₹20,000–₹79,999 | Standard Card – ₹3,000 limit |
+| Income ₹80,000 or above | Premium Card – ₹10,000 limit |
+
+## Application Flow
+
+**Customer Registration → Login → Apply for Card → Eligibility Verification → Approval / Rejection → Card Allocation → Card Activation**
+
+## Project Links
+
+- **Live Frontend:** [CardFlow](https://imnehareddy.github.io/CardFlow/)
+- **Source Code:** [GitHub Repository](https://github.com/imnehareddy/CardFlow)
+
+---
+
+**CardFlow** demonstrates the implementation of automated business rules, secure customer workflows, REST API integration, and full-stack application development.
